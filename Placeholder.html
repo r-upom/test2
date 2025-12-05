@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  .navbar .dropdown-menu { z-index: 3000 !important; }
+
+  .navbar-gradient {
+    background: linear-gradient(90deg,#FC7B72,#8F4196);
+  }
+  .navbar-gradient .nav-link:hover,
+  .navbar-gradient .btn-outline-light:hover {
+    color:#12bcff; text-shadow:0 0 1px #12bcff;
+  }
+
+  html,body{
+    min-height:100vh;margin:0;
+    background:linear-gradient(135deg,#525CEB,#DBEB9D);
+    font-family:Poppins,sans-serif;
+    display:flex;flex-direction:column;
+  }
+
+  .page-content{
+    flex:1;display:flex;justify-content:center;
+    padding:120px 20px;
+  }
+
+  .container-box{
+    background:rgba(255,255,255,0.2);
+    border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,0.15);
+    width:100%;max-width:900px;padding:30px;
+  }
+
+  .category-container{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px;}
+  .category-box{
+    flex:1 0 23%;border:1px solid #d0d7e6;
+    border-radius:6px;background:#fff;cursor:pointer;
+    position:relative;
+  }
+  .category-box:hover{border-color:#0d6efd;}
+
+  .category-header{
+    display:flex;justify-content:space-between;align-items:center;
+    background:#f8f9fa;border-bottom:1px solid #ddd;padding:8px 12px;
+    border-radius:6px 6px 0 0;
+  }
+
+  .dropdown-icon{transition:.3s;}
+  .dropdown-icon.rotate{transform:rotate(180deg);}
+
+  .category-content{
+    display:none;position:absolute;top:100%;left:0;width:100%;
+    background:#fff;border:1px solid #ddd;border-top:none;
+    border-radius:0 0 6px 6px;padding:10px;z-index:10;
+  }
+
+  .footer-gradient {
+    background: linear-gradient(90deg, #45131D /*dark red*/, #244513 /*dark green*/);
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+  }
+
+    .footer-gradient h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .footer-gradient p {
+      margin: 5px 0;
+    }
+
+    .footer-links {
+      margin-top: 10px;
+    }
+
+    .footer-links a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .footer-links a:hover {
+      color: #12bcff;
+      text-decoration: underline;
+    }
+</style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-gradient">
+    <div class="container-fluid">
+<!-- adding an official logo here -->
+      <a class="navbar-brand" href="Home.html"> <img src=logo.png alt="Home" height="100px" width="100px"></a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMenu">
+
+        <!-- justify inbetween to space out the buttons on the top -->
+      <div class="d-flex align-items-center">
+        <ul class="navbar-nav me-3 mb-2 mb-lg-0">
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#"
+               role="button" data-bs-toggle="dropdown" style="color:black; font-size:23px;" >
+              Learn More
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="Pages/About_Us.html">About us</a></li>
+              <li><a class="dropdown-item" href="Pages/FAQ.html">FAQ</a></li>
+              <li><a class="dropdown-item" href="Pages/Results.html">Results</a></li>
+            </ul>
+          </li>
+
+        </ul>
+      </div>
+
+      </div>
+    </div>
+  </nav>
+
+<div class="page-content">
+<div class="container container-box">
+
+<h3 class="text-center fw-bold">Event Registration Form</h3><hr>
+
+<!-- ================= FORM ================= -->
+<form onsubmit="return submitForm(event)" id="regForm">
+
+<div class="row g-3">
+
+  <div class="col-lg-6">
+    <label class="form-label">Full Name</label>
+    <input id="Name" class="form-control" required>
+  </div>
+
+  <div class="col-lg-6">
+    <label class="form-label">Email</label>
+    <input type="email" id="Email" class="form-control" required>
+  </div>
+
+  <div class="col-lg-6">
+    <label class="form-label">Bkash Number</label>
+    <input id="Phone" class="form-control" inputmode="numeric"
+     oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+  </div>
+
+  <div class="col-lg-6">
+    <label class="form-label">School/College Name</label>
+    <input id="School" class="form-control" required>
+  </div>
+
+  <div class="col-lg-6">
+    <label class="form-label fw-semibold">Class (2025)</label>
+    <select id="classSelect" class="form-select" required>
+      <option disabled selected>Select Class</option>
+      <option>Class 6</option>
+      <option>Class 7</option>
+      <option>Class 8</option>
+      <option>Class 9</option>
+      <option>Class 10</option>
+      <option>College 11</option>
+      <option>College 12</option>
+    </select>
+  </div>
+</div>
+
+<br>
+
+<h4 class="text-center fw-bold">Choose Events</h4>
+<p align="center">(choose your class first)</p><br>
+<p class="text-center">Selected: <b id="selectedCount">0</b></p>
+<div id="previewBox" class="alert alert-info d-none"></div>
+
+<div id="categories" class="category-container">
+
+<!-- SCIENCE -->
+<div class="category-box d-none" data-cat="science">
+  <div class="category-header"><span>Science Olympiad</span><i class="fa-solid fa-circle-chevron-down dropdown-icon"></i></div>
+  <div class="category-content">
+    <div><input type="checkbox" class="ev"> Math Olympiad</div>
+    <div><input type="checkbox" class="ev"> Biology Olympiad</div>
+    <div><input type="checkbox" class="ev"> IT Olympiad</div>
+    <div><input type="checkbox" class="ev"> Physics Olympiad</div>
+    <div><input type="checkbox" class="ev"> Chemistry Olympiad</div>
+  </div>
+</div>
+
+<!-- CULTURAL -->
+<div class="category-box d-none" data-cat="cultural">
+  <div class="category-header"><span>Cultural</span><i class="fa-solid fa-circle-chevron-down dropdown-icon"></i></div>
+  <div class="category-content">
+    <div><input type="checkbox" class="ev"> Dancing</div>
+    <div><input type="checkbox" class="ev"> Singing</div>
+    <div><input type="checkbox" class="ev"> Acting</div>
+  </div>
+</div>
+
+<!-- ART -->
+<div class="category-box d-none" data-cat="art">
+  <div class="category-header"><span>Art & Photography</span><i class="fa-solid fa-circle-chevron-down dropdown-icon"></i></div>
+  <div class="category-content">
+    <div><input type="checkbox" class="ev"> Photography</div>
+    <div><input type="checkbox" class="ev"> Drawing</div>
+    <div><input type="checkbox" class="ev"> Sketch</div>
+  </div>
+</div>
+
+<!-- PUZZLE -->
+<div class="category-box d-none" data-cat="puzzle">
+  <div class="category-header"><span>Puzzle Games</span><i class="fa-solid fa-circle-chevron-down dropdown-icon"></i></div>
+  <div class="category-content">
+    <div><input type="checkbox" class="ev"> Chess</div>
+    <div><input type="checkbox" class="ev"> Rubik's Cube</div>
+    <div><input type="checkbox" class="ev"> Sudoku</div>
+    <div><input type="checkbox" class="ev"> Line Follower Robot</div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="category-box d-none" data-cat="quiz">
+  <div class="category-header"><span>Quiz</span><i class="fa-solid fa-circle-chevron-down dropdown-icon"></i></div>
+  <div class="category-content">
+    <div><input type="checkbox" class="ev"> General Quiz</div>
+    <div><input type="checkbox" class="ev"> Anime Quiz</div>
+    <div><input type="checkbox" class="ev"> Sports Quiz</div>
+  </div>
+</div>
+
+<!-- LITERATURE -->
+<div class="category-box d-none" data-cat="literature">
+  <div class="category-header"><span>Literature</span><i class="fa-solid fa-circle-chevron-down dropdown-icon"></i></div>
+  <div class="category-content">
+    <div><input type="checkbox" class="ev"> Extempore Speech</div>
+    <div><input type="checkbox" class="ev"> Storytelling</div>
+    <div><input type="checkbox" class="ev"> Handwriting</div>
+  </div>
+</div>
+
+<!-- OTHERS -->
+<div class="category-box d-none" data-cat="others">
+  <div class="category-header"><span>Others</span><i class="fa-solid fa-circle-chevron-down dropdown-icon"></i></div>
+  <div class="category-content">
+    <div><input type="checkbox" class="ev"> Project Display</div>
+    <div><input type="checkbox" class="ev"> Treasure Hunt</div>
+    <div><input type="checkbox" class="ev"> Wall Magazine</div>
+    <div><input type="checkbox" class="ev"> Map Tagging</div>
+  </div>
+</div>
+
+</div><br>
+
+<button class="btn btn-danger d-block mx-auto px-4 fw-bold" style="font-size:20px; background-color:#495CE6">Submit Registration</button>
+</form>
+</div>
+</div>
+
+<script>
+//─────────────────────────────── CLASS FILTER
+const categories=document.querySelectorAll(".category-box");
+document.getElementById("classSelect").addEventListener("change",()=>{
+
+  let senior=["Class 8","Class 9","Class 10","College 11","College 12"];
+  categories.forEach(c=>c.classList.add("d-none"));
+
+  if(senior.includes(classSelect.value)){
+    categories.forEach(c=>c.classList.remove("d-none"));
+  }else{
+    ["art","puzzle","literature","others"].forEach(id=>{
+      document.querySelector(`[data-cat="${id}"]`).classList.remove("d-none");
+    });
+  }
+
+  document.querySelectorAll(".ev").forEach(x=>x.checked=false);
+  selectedCount.textContent=0;
+  previewBox.classList.add("d-none");
+});
+
+//─────────────────────────────── EVENT COUNT & PREVIEW
+document.querySelectorAll(".ev").forEach(e=>e.addEventListener('change',()=>{
+  let checked=[...document.querySelectorAll(".ev:checked")];
+  selectedCount.textContent=checked.length;
+
+  if(checked.length){
+    previewBox.classList.remove("d-none");
+    previewBox.innerHTML="<b>Selected Events:</b><br>"+checked.map(x=>x.parentElement.textContent.trim()).join("<br>");
+  }else previewBox.classList.add("d-none");
+}));
+
+//─────────────────────────────── DROPDOWN
+document.querySelectorAll(".category-header").forEach(h=>h.addEventListener("click",()=>{
+  let c=h.nextElementSibling,i=h.querySelector(".dropdown-icon");
+  document.querySelectorAll(".category-content").forEach(x=>x!==c&&(x.style.display="none"));
+  document.querySelectorAll(".dropdown-icon").forEach(x=>x!==i&&x.classList.remove("rotate"));
+
+  let open=c.style.display==="block";
+  c.style.display=open?"none":"block";
+  i.classList.toggle("rotate",!open);
+}));
+
+//─────────────────────────────── SUBMIT HANDLER
+async function submitForm(e){
+  e.preventDefault();
+
+  const data={
+    Name:Name.value.trim(),
+    Email:Email.value.trim(),
+    Phone:Phone.value.trim(),
+    School:School.value.trim(),
+    Class:classSelect.value,
+    Events:[...document.querySelectorAll(".ev:checked")].map(x=>x.parentElement.textContent.trim()).join(", ")
+  };
+
+  if(!data.Events)return alert("❗ Select at least one event");
+
+  let res=await fetch("https://script.google.com/macros/s/AKfycbzmL6cNEBlwDmQZ73i3Qs-CqFLO88QU9Sl2dRyALQ5PFgQ9FpDXiCK4xK7YtzFfXKO4Dw/exec",{
+    method:"POST",headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
+  });
+
+  if(res.ok){
+    alert("✔ Registration Successful");
+    window.location.href="Home.html";
+  }else alert("Submission Failed ❗ Try again.");
+}
+</script>
+
+<footer class="footer-gradient">
+    <div class="container">
+    <h3>Contact Us</h3>
+    <p>Email: <a href="mailto:example@gmail.com">example@gmail.com</a></p>
+    <p>Phone: +8801XXXXXXXXX</p>
+
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+        <p style="margin-top: 10px;">&copy; 2025 Sena Public School &amp College</p>
+    </div>
+</footer>
+</body>
+</html>
